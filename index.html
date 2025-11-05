@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Primary Meta Tags -->
+    <title>BioLogix Bureau - Expert Blog Content for Life Sciences Logistics & Pharmaceutical SMEs</title>
+    <meta name="title" content="BioLogix Bureau - Expert Blog Content for Life Sciences Logistics & Pharmaceutical SMEs">
+    <meta name="description" content="AI-powered, regulation-aware blog content for UK life sciences logistics and pharmaceutical SMEs. Expert content on cold chain compliance, GDP, MHRA, and EMA regulations. Generate 4× more thought leadership content.">
+    <meta name="keywords" content="life sciences logistics, pharmaceutical content, cold chain compliance, GDP compliance, MHRA regulations, EMA regulations, pharmaceutical supply chain, blog writing service, SEO content, UK pharma, biotech content, regulatory compliance, thought leadership">
+    <meta name="author" content="BioLogix Bureau">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.biologixbureau.com/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.biologixbureau.com/">
+    <meta property="og:title" content="BioLogix Bureau - Expert Blog Content for Life Sciences Logistics">
+    <meta property="og:description" content="AI-powered, regulation-aware blog content for UK life sciences logistics and pharmaceutical SMEs. Expert content on cold chain compliance, GDP, MHRA regulations.">
+    <meta property="og:image" content="https://www.biologixbureau.com/img/BLB-Logo.png">
+    <meta property="og:site_name" content="BioLogix Bureau">
+    <meta property="og:locale" content="en_GB">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.biologixbureau.com/">
+    <meta name="twitter:title" content="BioLogix Bureau - Expert Blog Content for Life Sciences Logistics">
+    <meta name="twitter:description" content="AI-powered, regulation-aware blog content for UK life sciences logistics and pharmaceutical SMEs.">
+    <meta name="twitter:image" content="https://www.biologixbureau.com/img/BLB-Logo.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/BLB Logo.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <script src="assets/js/config.js"></script>
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "BioLogix Bureau",
+      "description": "AI-powered, regulation-aware blog content for life sciences logistics and pharmaceutical SMEs",
+      "url": "https://www.biologixbureau.com",
+      "logo": "https://www.biologixbureau.com/img/BLB-Logo.png",
+      "areaServed": "GB",
+      "serviceType": "Content Writing Services",
+      "priceRange": "£150-£300",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Basic Package",
+          "price": "150",
+          "priceCurrency": "GBP",
+          "description": "2 blog posts per month with AI-powered research and human editing"
+        },
+        {
+          "@type": "Offer",
+          "name": "Expert SEO & Regulatory",
+          "price": "300",
+          "priceCurrency": "GBP",
+          "description": "4 blog posts per month with deep research and expert validation"
+        }
+      ]
+    }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: rgb(1, 23, 80);
+            --secondary-green: rgb(168, 246, 13);
+            --accent-red: rgb(131, 24, 80);
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+            --body-text: #555;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--body-text);
+            background-color: var(--light-gray);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-section img {
+            height: 50px;
+        }
+
+        .logo-section h1 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+
+        .cta-button {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(1, 23, 80, 0.3);
+        }
+
+        .cta-button.secondary {
+            background-color: var(--secondary-green);
+            color: var(--dark-gray);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h3 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, rgba(1, 23, 80, 0.8) 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-green);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-box {
+            background-color: var(--light-gray);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .feature-box i {
+            font-size: 3rem;
+            color: var(--secondary-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Challenge/Solution Section */
+        .challenge-solution {
+            background-color: var(--light-gray);
+        }
+
+        .cs-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .challenge, .solution {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .challenge h3 {
+            color: var(--accent-red);
+        }
+
+        .solution h3 {
+            color: var(--secondary-green);
+        }
+
+        .cs-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .cs-item i {
+            font-size: 1.5rem;
+            margin-top: 0.2rem;
+        }
+
+        .challenge .cs-item i {
+            color: var(--accent-red);
+        }
+
+        .solution .cs-item i {
+            color: var(--secondary-green);
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background-color: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-box {
+            background-color: var(--light-gray);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .pricing-box:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .pricing-box.popular {
+            border-color: var(--secondary-green);
+            background-color: white;
+        }
+
+        .popular-badge {
+            background-color: var(--secondary-green);
+            color: var(--dark-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin: 1rem 0;
+            font-weight: bold;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .pricing-features i {
+            color: var(--secondary-green);
+            margin-top: 0.2rem;
+        }
+
+        /* Form Sections */
+        .form-section {
+            background-color: var(--light-gray);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .success-message {
+            background-color: var(--secondary-green);
+            color: var(--dark-gray);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .cs-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="img/BLB Logo.png" alt="BioLogix Bureau Logo">
+                <h1>BioLogix Bureau</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="blog-form.html">Blog Request</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#pilot" class="cta-button">Join Pilot Program</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Expert Blog Content for Life Sciences Logistics & Pharmaceutical SMEs</h1>
+        <p class="subtitle">Regulation-Aware, SEO-Optimised Content That Drives Leads Through Cold Chain Expertise, Real-Time Tracking Insights, and First-Time Right Compliance</p>
+        <p>BioLogix Bureau combines AI speed with expert human editing to help UK logistics and pharma SMEs publish 4× more thought leadership content—without legal risks or delays.</p>
+        <a href="#pilot" class="cta-button secondary">Generate More Leads with Expert Content</a>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Thought Leadership Content for Life Sciences Logistics Innovation Platforms</h2>
+        <div class="features-grid">
+            <div class="feature-box">
+                <i class="fas fa-temperature-low"></i>
+                <h3>Cold Chain Compliance Content</h3>
+                <p>Expert blog posts on temperature-controlled logistics, GDP compliance, and pharmaceutical supply chain validation for UK life sciences SMEs.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-broadcast-tower"></i>
+                <h3>Real-Time Tracking Thought Leadership</h3>
+                <p>SEO-optimised articles showcasing IoT innovation, data visibility platforms, and supply chain transparency for logistics start-ups.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-check-circle"></i>
+                <h3>First-Time Right Compliance Expertise</h3>
+                <p>Regulation-aware content navigating MHRA, EMA, and UK customs regulations—building authority and trust with pharmaceutical professionals.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenge/Solution Section -->
+    <section class="challenge-solution">
+        <h2>Why Life Sciences Logistics SMEs Choose BioLogix Bureau</h2>
+        <div class="cs-container">
+            <div class="challenge">
+                <h3>The Challenge</h3>
+                <div class="cs-item">
+                    <i class="fas fa-times-circle"></i>
+                    <p>Generic content agencies don't understand GDP, MHRA, or cold chain compliance</p>
+                </div>
+                <div class="cs-item">
+                    <i class="fas fa-times-circle"></i>
+                    <p>In-house teams lack time to research complex regulatory topics</p>
+                </div>
+                <div class="cs-item">
+                    <i class="fas fa-times-circle"></i>
+                    <p>Legal review delays slow down content publication schedules</p>
+                </div>
+                <div class="cs-item">
+                    <i class="fas fa-times-circle"></i>
+                    <p>SEO requires constant updates—but regulatory accuracy can't be compromised</p>
+                </div>
+                <div class="cs-item">
+                    <i class="fas fa-times-circle"></i>
+                    <p>Most writers can't bridge technical logistics with business value</p>
+                </div>
+            </div>
+            <div class="solution">
+                <h3>The Solution</h3>
+                <div class="cs-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Specialist knowledge of life sciences supply chain regulations and standards</p>
+                </div>
+                <div class="cs-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>AI-accelerated research reviewed by human experts in pharma logistics</p>
+                </div>
+                <div class="cs-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Pre-vetted content that's regulation-aware from the start</p>
+                </div>
+                <div class="cs-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>SEO optimisation built into every piece without sacrificing accuracy</p>
+                </div>
+                <div class="cs-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Content that positions your innovation as the solution to industry pain points</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <h2>Pilot Program Pricing</h2>
+        <div class="pricing-grid">
+            <div class="pricing-box">
+                <h3>Basic Package</h3>
+                <div class="price">£150<span style="font-size: 1rem; color: var(--body-text);">/month</span></div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> 2 blog posts per month (800-1000 words)</li>
+                    <li><i class="fas fa-check"></i> AI-powered research + human editing</li>
+                    <li><i class="fas fa-check"></i> Basic SEO optimization</li>
+                    <li><i class="fas fa-check"></i> Regulation-aware content</li>
+                    <li><i class="fas fa-check"></i> Email support</li>
+                </ul>
+                <button class="cta-button" onclick="scrollToForm('Basic Package (£150/month)')">Select</button>
+            </div>
+            <div class="pricing-box popular">
+                <span class="popular-badge">Most Popular</span>
+                <h3>Expert SEO & Regulatory</h3>
+                <div class="price">£300<span style="font-size: 1rem; color: var(--body-text);">/month</span></div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> 4 blog posts per month (1000-1500 words)</li>
+                    <li><i class="fas fa-check"></i> Deep research with expert validation</li>
+                    <li><i class="fas fa-check"></i> Advanced SEO + keyword strategy</li>
+                    <li><i class="fas fa-check"></i> Full regulatory compliance review</li>
+                    <li><i class="fas fa-check"></i> LinkedIn post adaptations included</li>
+                    <li><i class="fas fa-check"></i> Priority support</li>
+                    <li><i class="fas fa-check"></i> Monthly performance report</li>
+                </ul>
+                <button class="cta-button" onclick="scrollToForm('Expert SEO & Regulatory (£300/month)')">Select</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilot Program Signup Form -->
+    <section id="pilot" class="form-section">
+        <h2>Join the Pilot Program</h2>
+        <div class="form-container">
+            <div class="success-message" id="pilotSuccess">Thank you! Your application has been submitted. We'll contact you shortly.</div>
+            <form id="pilotForm">
+                <div class="form-group">
+                    <label for="pilotName">Full Name *</label>
+                    <input type="text" id="pilotName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="pilotEmail">Work Email *</label>
+                    <input type="email" id="pilotEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="pilotCompany">Company Name *</label>
+                    <input type="text" id="pilotCompany" name="company" required>
+                </div>
+                <div class="form-group">
+                    <label for="pilotPackage">Select Package *</label>
+                    <select id="pilotPackage" name="package" required>
+                        <option value="">-- Select a package --</option>
+                        <option value="Basic Package (£150/month)">Basic Package (£150/month)</option>
+                        <option value="Expert SEO & Regulatory (£300/month)">Expert SEO & Regulatory (£300/month)</option>
+                        <option value="Contact Us">Contact Us - Custom/Advanced Package</option>
+                    </select>
+                </div>
+                <button type="submit" class="cta-button" style="width: 100%;">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Prospect Interest Form -->
+    <section id="contact" class="form-section" style="background-color: white;">
+        <h2>Not Ready for the Pilot?</h2>
+        <div class="form-container">
+            <div class="success-message" id="prospectSuccess">Thank you for your interest! We'll be in touch soon.</div>
+            <form id="prospectForm">
+                <div class="form-group">
+                    <label for="prospectName">Full Name *</label>
+                    <input type="text" id="prospectName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="prospectEmail">Work Email *</label>
+                    <input type="email" id="prospectEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="prospectCompany">Company Name *</label>
+                    <input type="text" id="prospectCompany" name="company" required>
+                </div>
+                <div class="form-group">
+                    <label for="prospectComments">Comments or Questions</label>
+                    <textarea id="prospectComments" name="comments" rows="4"></textarea>
+                </div>
+                <button type="submit" class="cta-button" style="width: 100%;">Register Interest</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 BioLogix Bureau. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Function to scroll to form and pre-select package
+        function scrollToForm(packageName) {
+            const pilotSection = document.getElementById('pilot');
+            pilotSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => {
+                document.getElementById('pilotPackage').value = packageName;
+            }, 500);
+        }
+
+        // Pilot Form Submission
+        document.getElementById('pilotForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            console.log("Form submission started.");
+            
+            const formData = {
+                name: document.getElementById('pilotName').value,
+                email: document.getElementById('pilotEmail').value,
+                company: document.getElementById('pilotCompany').value,
+                package: document.getElementById('pilotPackage').value,
+                formType: 'Pilot Program Application',
+                timestamp: new Date().toISOString()
+            };
+            console.log("Form data collected:", formData);
+
+            console.log("Attempting to send data to n8n webhook...");
+            // Send to n8n webhook
+            fetchAPI(ENDPOINTS.PILOT_PROGRAM, {
+                method: 'POST',
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                console.log("Received response from webhook:", response);
+                if (response.ok) {
+                    console.log("Webhook call was successful.");
+                    // Show success message
+                    document.getElementById('pilotSuccess').classList.add('show');
+                    this.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('pilotSuccess').classList.remove('show');
+                    }, 5000);
+                } else {
+                    console.error("Webhook call failed with status:", response.status);
+                    alert('There was an issue submitting your application. Please try again or email us directly.');
+                }
+            })
+            .catch(error => {
+                console.error('Error during fetch:', error);
+                alert('There was an issue submitting your application. Please check your connection and try again.');
+            });
+            console.log("Fetch request initiated.");
+        });
+
+        // Prospect Form Submission
+        document.getElementById('prospectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('prospectName').value,
+                email: document.getElementById('prospectEmail').value,
+                company: document.getElementById('prospectCompany').value,
+                comments: document.getElementById('prospectComments').value,
+                formType: 'Prospect Interest',
+                timestamp: new Date().toISOString(),
+                submissionDate: new Date().toLocaleDateString('en-GB'),
+                notifyEmail: 'sebspagnou@gmail.com'
+            };
+
+            console.log('Prospect form submitted:', formData);
+
+            // Send to n8n webhook
+            fetchAPI(ENDPOINTS.PROSPECT_INTEREST, {
+                method: 'POST',
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                if (response.ok) {
+                    // Show success message
+                    document.getElementById('prospectSuccess').classList.add('show');
+                    this.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('prospectSuccess').classList.remove('show');
+                    }, 5000);
+                } else {
+                    alert('There was an issue submitting your information. Please try again or email us directly at sebspagnou@gmail.com');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Still show success message even if webhook fails (graceful degradation)
+                document.getElementById('prospectSuccess').classList.add('show');
+                this.reset();
+                setTimeout(() => {
+                    document.getElementById('prospectSuccess').classList.remove('show');
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

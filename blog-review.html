@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>Blog Review & Approval - BioLogix Bureau</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="img/BLB Logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: rgb(1, 23, 80);
+            --secondary-green: rgb(168, 246, 13);
+            --accent-red: rgb(131, 24, 80);
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+            --body-text: #555;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--body-text); background-color: var(--light-gray); }
+        header { background-color: white; padding: 1rem 2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo-section { display: flex; align-items: center; gap: 1rem; }
+        .logo-section img { height: 50px; }
+        .logo-section h1 { color: var(--primary-blue); font-size: 1.5rem; }
+        .user-info { color: var(--body-text); font-size: 0.9rem; }
+        .user-info i { color: var(--secondary-green); }
+        .main-container { max-width: 1000px; margin: 3rem auto; padding: 0 2rem; }
+        .access-section { background-color: white; padding: 3rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
+        .access-section h2 { color: var(--primary-blue); text-align: center; margin-bottom: 1rem; }
+        .access-section p { text-align: center; margin-bottom: 2rem; color: var(--body-text); }
+        .review-container { display: none; }
+        .review-container.show { display: block; }
+        .page-title { color: var(--primary-blue); font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .page-subtitle { color: var(--body-text); margin-bottom: 2rem; font-size: 1.1rem; }
+        .blog-card { background-color: white; padding: 3rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .blog-meta { display: flex; gap: 2rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--light-gray); flex-wrap: wrap; }
+        .meta-item { display: flex; align-items: center; gap: 0.5rem; color: var(--body-text); }
+        .meta-item i { color: var(--secondary-green); }
+        .blog-title { color: var(--primary-blue); font-size: 2rem; margin-bottom: 1.5rem; }
+        .blog-content { line-height: 1.8; color: var(--dark-gray); }
+        .blog-content h3 { color: var(--primary-blue); margin-top: 2rem; margin-bottom: 1rem; }
+        .blog-content p { margin-bottom: 1rem; }
+        .action-section { background-color: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        .approve-button { background-color: var(--secondary-green); color: var(--dark-gray); padding: 1.5rem; border: none; border-radius: 10px; cursor: pointer; font-size: 1.1rem; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .approve-button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(168, 246, 13, 0.4); }
+        .modify-button { background-color: var(--primary-blue); color: white; padding: 1.5rem; border: none; border-radius: 10px; cursor: pointer; font-size: 1.1rem; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .modify-button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(1, 23, 80, 0.4); }
+        .post-button { background-color: var(--secondary-green); color: var(--dark-gray); padding: 1.5rem; border: none; border-radius: 10px; cursor: pointer; font-size: 1.1rem; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .post-button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(168, 246, 13, 0.4); }
+        .modification-form { display: none; background-color: var(--light-gray); padding: 2rem; border-radius: 10px; margin-top: 2rem; }
+        .modification-form.show { display: block; animation: slideDown 0.3s ease-out; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .form-section-title { color: var(--primary-blue); font-size: 1.3rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .form-section-title i { color: var(--accent-red); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--dark-gray); font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; font-family: inherit; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-blue); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .checkbox-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; background-color: white; padding: 1rem; border-radius: 5px; }
+        .checkbox-item { display: flex; align-items: center; gap: 0.5rem; }
+        .checkbox-item input[type="checkbox"] { width: auto; cursor: pointer; }
+        .checkbox-item label { margin-bottom: 0; font-weight: normal; cursor: pointer; }
+        .submit-modifications { background-color: var(--accent-red); color: white; padding: 1rem 2rem; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1rem; font-weight: 600; width: 100%; margin-top: 1rem; transition: transform 0.2s; }
+        .submit-modifications:hover { transform: translateY(-2px); }
+        .cancel-modifications { background-color: var(--light-gray); color: var(--dark-gray); padding: 1rem 2rem; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; margin-top: 0.5rem; transition: background-color 0.3s; }
+        .cancel-modifications:hover { background-color: #e0e0e0; }
+        .success-message { background-color: var(--secondary-green); color: var(--dark-gray); padding: 1.5rem; border-radius: 5px; margin-bottom: 2rem; display: none; text-align: center; }
+        .success-message.show { display: block; }
+        .success-message h3 { color: var(--dark-gray); margin-bottom: 0.5rem; }
+        .error-message { background-color: var(--accent-red); color: white; padding: 1.5rem; border-radius: 5px; margin-bottom: 2rem; display: none; text-align: center; }
+        .error-message.show { display: block; }
+        footer { background-color: var(--dark-gray); color: white; text-align: center; padding: 2rem; margin-top: 4rem; }
+        .modification-requests-section { background-color: #fff7e6; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .modification-requests-section .form-section-title { color: #d9534f; }
+        .request-card { border: 1px solid #ddd; border-radius: 5px; padding: 1.5rem; margin-bottom: 1rem; background-color: white; }
+        .request-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #eee; }
+        .request-timestamp { font-size: 0.9rem; color: #777; }
+        .request-details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .request-detail-item { font-size: 0.95rem; }
+        .request-detail-item strong { color: var(--dark-gray); }
+        @media (max-width: 768px) { .action-buttons { grid-template-columns: 1fr; } .blog-card { padding: 1.5rem; } .page-title { font-size: 2rem; } .checkbox-group { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="img/BLB Logo.png" alt="BioLogix Bureau Logo">
+                <h1>BioLogix Bureau</h1>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <i class="fas fa-user-circle"></i> <span id="userEmail"></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="access-section" id="accessSection">
+            <h2><i class="fas fa-lock"></i> Private Access</h2>
+            <p>Please verify your email address to access your blog review</p>
+            <div class="error-message" id="accessError">Invalid email or blog ID. Please check your email link.</div>
+            <div class="form-group">
+                <label for="verifyEmail">Your Email Address *</label>
+                <input type="email" id="verifyEmail" placeholder="email@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="blogId">Blog Review ID *</label>
+                <input type="text" id="blogId" placeholder="e.g., BLOG-2024-001" required>
+            </div>
+            <button class="approve-button" onclick="verifyAccess()" style="width: 100%; margin-top: 1rem;">
+                <i class="fas fa-sign-in-alt"></i> Access Review
+            </button>
+        </div>
+
+        <div class="review-container" id="reviewContainer">
+            <div class="success-message" id="successMessage">
+                <h3><i class="fas fa-check-circle"></i> Thank You!</h3>
+                <p id="successText"></p>
+            </div>
+
+            <h1 class="page-title">Review Your Blog Post</h1>
+            <p class="page-subtitle">Please review the content below and approve it or request modifications</p>
+
+            <div class="blog-card">
+                <div class="blog-meta">
+                    <div class="meta-item"><i class="fas fa-calendar"></i> <span id="blogDate">November 1, 2024</span></div>
+                    <div class="meta-item"><i class="fas fa-file-word"></i> <span id="blogWordCount">1,250 words</span></div>
+                    <div class="meta-item"><i class="fas fa-tag"></i> <span id="blogTone">Professional</span></div>
+                </div>
+                <h2 class="blog-title" id="blogTitle">Your Blog Post Title</h2>
+                <div class="blog-content" id="blogContent">
+                    <textarea id="blogTextContent" style="width: 100%; min-height: 400px; padding: 1rem; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; font-size: 1rem;" readonly></textarea>
+                </div>
+            </div>
+
+            <div class="modification-requests-section" id="modificationRequestsSection" style="display: none;">
+                <h3 class="form-section-title"><i class="fas fa-history"></i> Modification Request History</h3>
+                <div id="modificationRequestsList"></div>
+            </div>
+
+            <div class="action-section">
+                <h3 style="color: var(--primary-blue); margin-bottom: 1.5rem; text-align: center;">What would you like to do?</h3>
+                <div class="action-buttons">
+                    <button class="approve-button" onclick="approveBlog()"><i class="fas fa-check-circle"></i> Approve & Publish</button>
+                    <button class="modify-button" onclick="toggleModificationForm()"><i class="fas fa-edit"></i> Request Modifications</button>
+                    <button class="post-button" onclick="saveAndNotifyUser()"><i class="fas fa-save"></i> Save & Notify User</button>
+                </div>
+
+                <div class="modification-form" id="modificationForm">
+                    <h3 class="form-section-title"><i class="fas fa-exclamation-circle"></i> Request Modifications</h3>
+                    <div class="form-group">
+                        <label for="modificationType">Type of Change Needed *</label>
+                        <select id="modificationType" required>
+                            <option value="">-- Select modification type --</option>
+                            <option value="Minor edits">Minor Edits (typos, grammar, small adjustments)</option>
+                            <option value="Content restructure">Content Restructure (reorganize sections)</option>
+                            <option value="Technical accuracy">Technical Accuracy (facts, data, regulations)</option>
+                            <option value="Tone adjustment">Tone Adjustment (change writing style)</option>
+                            <option value="Add information">Add Information (missing content)</option>
+                            <option value="Remove information">Remove Information (reduce content)</option>
+                            <option value="SEO optimization">SEO Optimization (keywords, meta)</option>
+                            <option value="Other">Other (please specify below)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="urgencyLevel">Urgency Level *</label>
+                        <select id="urgencyLevel" required>
+                            <option value="">-- Select urgency --</option>
+                            <option value="Low">Low - Can wait a few days</option>
+                            <option value="Medium">Medium - Within 48 hours</option>
+                            <option value="High">High - Within 24 hours</option>
+                            <option value="Urgent">Urgent - As soon as possible</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sections Requiring Changes (select all that apply)
+                            <div class="checkbox-group">
+                                <div class="checkbox-item"><input type="checkbox" id="sectionTitle" name="sections" value="Title"><label for="sectionTitle">Title/Headline</label></div>
+                                <div class="checkbox-item"><input type="checkbox" id="sectionIntro" name="sections" value="Introduction"><label for="sectionIntro">Introduction</label></div>
+                                <div class="checkbox-item"><input type="checkbox" id="sectionBody" name="sections" value="Main Body"><label for="sectionBody">Main Body</label></div>
+                                <div class="checkbox-item"><input type="checkbox" id="sectionConclusion" name="sections" value="Conclusion"><label for="sectionConclusion">Conclusion</label></div>
+                                <div class="checkbox-item"><input type="checkbox" id="sectionData" name="sections" value="Data/Statistics"><label for="sectionData">Data/Statistics</label></div>
+                                <div class="checkbox-item"><input type="checkbox" id="sectionRegulatory" name="sections" value="Regulatory Info"><label for="sectionRegulatory">Regulatory Info</label></div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="modificationDetails">Detailed Modification Request *</label>
+                        <textarea id="modificationDetails" placeholder="Please provide specific details about the changes you'd like to see. Be as detailed as possible to help us deliver exactly what you need." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="additionalContext">Additional Context or Resources (Optional)</label>
+                        <textarea id="additionalContext" rows="3" placeholder="Any additional information, links, or references that would help us make the requested changes"></textarea>
+                    </div>
+                    <button class="submit-modifications" onclick="submitModifications()"><i class="fas fa-paper-plane"></i> Submit Modification Request</button>
+                    <button class="cancel-modifications" onclick="toggleModificationForm()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2024 BioLogix Bureau. All rights reserved.</p></footer>
+
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/blog-review.js"></script>
+</body>
+</html>

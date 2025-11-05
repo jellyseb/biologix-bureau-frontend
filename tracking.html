@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Tracking Dashboard - BioLogix Bureau</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="img/BLB Logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: rgb(1, 23, 80);
+            --secondary-green: rgb(168, 246, 13);
+            --accent-red: rgb(131, 24, 80);
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+            --body-text: #555;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--body-text); background-color: var(--light-gray); }
+        header { background-color: white; padding: 1rem 2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .header-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo-section { display: flex; align-items: center; gap: 1rem; }
+        .logo-section img { height: 50px; }
+        .logo-section h1 { color: var(--primary-blue); font-size: 1.5rem; }
+        .main-container { max-width: 1400px; margin: 3rem auto; padding: 0 2rem; }
+        .page-header { text-align: center; margin-bottom: 3rem; }
+        .page-title { color: var(--primary-blue); font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .page-subtitle { color: var(--body-text); font-size: 1.1rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .stat-card { background-color: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .stat-card i { font-size: 2.5rem; color: var(--secondary-green); margin-bottom: 1rem; }
+        .stat-number { font-size: 2rem; font-weight: bold; color: var(--primary-blue); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--body-text); font-size: 0.9rem; }
+        .controls-section { background-color: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .search-box { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        .submissions-section { background-color: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .section-title { color: var(--primary-blue); font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .submission-card { border: 2px solid var(--light-gray); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; transition: border-color 0.3s; }
+        .submission-card:hover { border-color: var(--secondary-green); box-shadow: 0 3px 10px rgba(168, 246, 13, 0.2); }
+        .submission-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--light-gray); }
+        .submission-topic { color: var(--primary-blue); font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .submission-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--body-text); }
+        .meta-item { display: flex; align-items: center; gap: 0.3rem; }
+        .meta-item i { color: var(--secondary-green); }
+        .submission-date { background-color: var(--secondary-green); color: var(--dark-gray); padding: 0.5rem 1rem; border-radius: 5px; font-size: 0.9rem; font-weight: 600; }
+        .submission-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem; margin-bottom: 1.5rem; }
+        .detail-item { background-color: var(--light-gray); padding: 1rem; border-radius: 5px; }
+        .detail-label { font-weight: 600; color: var(--dark-gray); margin-bottom: 0.3rem; font-size: 0.9rem; }
+        .detail-value { color: var(--body-text); }
+        .submission-main-content { padding: 1.5rem 0; }
+        .submission-notes { background-color: var(--light-gray); padding: 1rem; border-radius: 5px; margin-bottom: 1rem; }
+        .submission-notes h4 { color: var(--dark-gray); font-size: 1rem; margin-bottom: 0.5rem; }
+        .submission-footer-details { display: flex; flex-wrap: wrap; gap: 1rem; background-color: var(--light-gray); padding: 0.75rem 1rem; border-radius: 5px; font-size: 0.85rem; }
+        .footer-detail-item { display: flex; align-items: center; gap: 0.3rem; color: var(--body-text); }
+        .footer-detail-item i { color: var(--primary-blue); }
+        .action-buttons { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+        .btn-validate { background-color: var(--secondary-green); color: var(--dark-gray); padding: 0.75rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; transition: transform 0.2s; }
+        .btn-validate:hover { transform: translateY(-2px); }
+        .btn-reject { background-color: var(--accent-red); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; transition: transform 0.2s; }
+        .btn-reject:hover { transform: translateY(-2px); }
+        .btn-review-edit { background-color: var(--primary-blue); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; transition: transform 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-review-edit:hover { transform: translateY(-2px); }
+        .btn-delete { background-color: #999; color: white; padding: 0.5rem 1rem; border: none; border-radius: 5px; cursor: pointer; font-size: 0.9rem; }
+        .empty-state { text-align: center; padding: 4rem 2rem; color: var(--body-text); }
+        .empty-state i { font-size: 4rem; color: var(--light-gray); margin-bottom: 1rem; }
+        footer { background-color: var(--dark-gray); color: white; text-align: center; padding: 2rem; margin-top: 4rem; }
+        
+        /* Modal Styles */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+        .modal.show { display: flex; align-items: center; justify-content: center; }
+        .modal-content { background-color: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); max-width: 500px; width: 90%; }
+        .modal-header { color: var(--primary-blue); font-size: 1.5rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .modal-body { margin-bottom: 1.5rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark-gray); }
+        .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; min-height: 150px; }
+        .modal-footer { display: flex; gap: 1rem; justify-content: flex-end; }
+        .btn-cancel { background-color: var(--light-gray); color: var(--dark-gray); padding: 0.75rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; }
+        .btn-confirm { background-color: var(--accent-red); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; }
+        .loading { opacity: 0.6; pointer-events: none; }
+        
+        @media (max-width: 768px) { .action-buttons { flex-direction: column; } .page-title { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="img/BLB Logo.png" alt="BioLogix Bureau Logo">
+                <h1>BioLogix Bureau</h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="page-header">
+            <h1 class="page-title">Submission Tracking Dashboard</h1>
+            <p class="page-subtitle">Review and approve blog content requests</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-file-alt"></i>
+                <div class="stat-number" id="totalSubmissions">0</div>
+                <div class="stat-label">Total Submissions</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-day"></i>
+                <div class="stat-number" id="todaySubmissions">0</div>
+                <div class="stat-label">Today's Submissions</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-week"></i>
+                <div class="stat-number" id="weekSubmissions">0</div>
+                <div class="stat-label">This Week</div>
+            </div>
+        </div>
+
+        <div class="controls-section">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search by topic, name, or organization...">
+        </div>
+
+        <div class="submissions-section">
+            <h2 class="section-title">All Submissions</h2>
+            <div id="submissionsList"></div>
+        </div>
+    </div>
+
+    <!-- Rejection Modal -->
+    <div id="rejectionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-times-circle"></i> Reject Submission
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="rejectionReason">Rejection Reason *</label>
+                    <textarea id="rejectionReason" placeholder="Please provide your feedback and reason for rejection..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeRejectionModal()">Cancel</button>
+                <button class="btn-confirm" onclick="submitRejection()">Send Rejection</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 BioLogix Bureau. All rights reserved.</p>
+    </footer>
+
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/tracking.js"></script>
+</body>
+</html>

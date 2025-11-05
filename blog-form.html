@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Primary Meta Tags -->
+    <title>Blog Writing Service Request - BioLogix Bureau</title>
+    <meta name="title" content="Blog Writing Service Request - BioLogix Bureau">
+    <meta name="description" content="Request expert, regulation-aware blog content for life sciences logistics. Submit your blog requirements and get AI-powered research with expert validation for pharmaceutical and biotech industries.">
+    <meta name="keywords" content="blog writing service, life sciences content, pharmaceutical blog, cold chain content, GDP compliance content, regulatory content writing, biotech blog, pharma content request">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://www.biologixbureau.com/blog-form.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/BLB Logo.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: rgb(1, 23, 80);
+            --secondary-green: rgb(168, 246, 13);
+            --accent-red: rgb(131, 24, 80);
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+            --body-text: #555;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--body-text);
+            background-color: var(--light-gray);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-section img {
+            height: 50px;
+        }
+
+        .logo-section h1 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+
+        .back-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--secondary-green);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--body-text);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Form Styles */
+        .form-card {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--secondary-green);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .submit-button {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: block;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(1, 23, 80, 0.3);
+        }
+
+        .submit-button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background-color: var(--secondary-green);
+            color: var(--dark-gray);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+            display: none;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h3 {
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .error-message {
+            background-color: var(--accent-red);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+            display: none;
+            text-align: center;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="img/BLB Logo.png" alt="BioLogix Bureau Logo">
+                <h1>BioLogix Bureau</h1>
+            </div>
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <h1 class="page-title">Blog Writing Service Request</h1>
+        <p class="page-subtitle">Tell us about your blog content requirements. We'll use this information to create expert, regulation-aware content for your business.</p>
+
+        <div class="form-card">
+            <div class="success-message" id="successMessage">
+                <h3><i class="fas fa-check-circle"></i> Request Submitted Successfully!</h3>
+                <p>We've received your blog request and will send you an acknowledgment email shortly. Our team will begin working on your content.</p>
+                <p>We will contact you as soon as we have reviewed your request.</p>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                <h3><i class="fas fa-exclamation-triangle"></i> Submission Failed</h3>
+                <p id="errorText">There was an error submitting your request. Please try again.</p>
+            </div>
+
+            <form id="blogForm">
+                <!-- Name of Requestor Section -->
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-user"></i> Requestor Information</h2>
+                    <div class="form-group">
+                        <label for="requestorName">Name *</label>
+                        <textarea id="requestorName" name="requestorName" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="requestorEmail">Email *</label>
+                        <input type="email" id="requestorEmail" name="requestorEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="organisation">Organisation *</label>
+                        <input type="text" id="organisation" name="organisation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orgType">Organisation Type *</label>
+                        <select id="orgType" name="orgType" required>
+                            <option value="">-- Select Type --</option>
+                            <option value="Academic">Academic</option>
+                            <option value="CRO">CRO</option>
+                            <option value="3PL">3PL</option>
+                            <option value="Pharma">Pharma</option>
+                            <option value="Biotech">Biotech</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Project Basics Section -->
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-file-alt"></i> Project Basics</h2>
+                    <div class="form-group">
+                        <label for="topic">Blog Topic *</label>
+                        <input type="text" id="topic" name="topic" placeholder="e.g., Cold Chain Logistics in Pharmaceutical Distribution" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="angle">Angle / Perspective *</label>
+                        <input type="text" id="angle" name="angle" placeholder="e.g., How IoT is transforming temperature monitoring" required>
+                    </div>
+                </div>
+
+                <!-- Audience Section -->
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-users"></i> Audience</h2>
+                    <div class="form-group">
+                        <label for="audience">Target Audience *</label>
+                        <textarea id="audience" name="audience" rows="3" placeholder="e.g., Pharmaceutical supply chain managers, logistics directors, compliance officers" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Content Parameters Section -->
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-sliders-h"></i> Content Parameters</h2>
+                    <div class="form-group">
+                        <label for="wordCount">Target Word Count *</label>
+                        <select id="wordCount" name="wordCount" required>
+                            <option value="">-- Select Word Count --</option>
+                            <option value="500-750 words">500-750 words</option>
+                            <option value="800-1000 words">800-1000 words</option>
+                            <option value="1000-1500 words">1000-1500 words</option>
+                            <option value="1500-2000 words">1500-2000 words</option>
+                            <option value="2000+ words">2000+ words</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="depth">Research Depth *</label>
+                        <select id="depth" name="depth" required>
+                            <option value="">-- Select Research Depth --</option>
+                            <option value="Basic">Basic - General overview and key points</option>
+                            <option value="Moderate">Moderate - Detailed analysis with examples</option>
+                            <option value="Comprehensive">Comprehensive - In-depth research with data and case studies</option>
+                            <option value="Expert">Expert - Advanced technical analysis with regulatory details</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Content Style (select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="styleEducational" name="style" value="Educational">
+                                <label for="styleEducational">Educational</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="styleThoughtLeadership" name="style" value="Thought Leadership">
+                                <label for="styleThoughtLeadership">Thought Leadership</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="styleCaseStudy" name="style" value="Case Study">
+                                <label for="styleCaseStudy">Case Study</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="styleHowTo" name="style" value="How-To Guide">
+                                <label for="styleHowTo">How-To Guide</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="styleTechnical" name="style" value="Technical">
+                                <label for="styleTechnical">Technical</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="styleNews" name="style" value="News/Trends">
+                                <label for="styleNews">News/Trends</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Limitations & Requirements Section -->
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-exclamation-circle"></i> Limitations & Requirements</h2>
+                    <div class="form-group">
+                        <label for="limitations">Topics to Avoid</label>
+                        <textarea id="limitations" name="limitations" rows="3" placeholder="e.g., Avoid mentioning specific competitors, don't discuss pricing details"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="requirements">Specific Requirements</label>
+                        <textarea id="requirements" name="requirements" rows="3" placeholder="e.g., Must include MHRA guidelines, focus on UK regulations, include data visualizations"></textarea>
+                    </div>
+                </div>
+
+                <!-- Additional Info Section -->
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-info-circle"></i> Additional Information</h2>
+                    <div class="form-group">
+                        <label for="tone">Preferred Tone *</label>
+                        <select id="tone" name="tone" required>
+                            <option value="">-- Select Tone --</option>
+                            <option value="Professional">Professional</option>
+                            <option value="Conversational">Conversational</option>
+                            <option value="Authoritative">Authoritative</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Friendly">Friendly</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Any Other Notes</label>
+                        <textarea id="notes" name="notes" rows="4" placeholder="Any additional information or special requests"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Send Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 BioLogix Bureau. All rights reserved.</p>
+    </footer>
+
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/promptGenerator.js"></script>
+    <script src="./assets/js/blog-form.js"></script>
+</body>
+</html>

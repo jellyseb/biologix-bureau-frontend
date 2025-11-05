@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Payment - BioLogix Bureau</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="img/BLB Logo.png">
+    <style>
+        :root {
+            --primary-blue: rgb(1, 23, 80);
+            --secondary-green: rgb(168, 246, 13);
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+            --body-text: #555;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--body-text); background-color: var(--light-gray); margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .container { background-color: white; padding: 3rem; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); max-width: 600px; width: 90%; text-align: center; }
+        h1 { color: var(--primary-blue); margin-bottom: 1rem; }
+        p { margin-bottom: 1.5rem; }
+        .payment-details { background-color: var(--light-gray); padding: 1.5rem; border-radius: 5px; margin-bottom: 2rem; text-align: left; }
+        .payment-details h2 { color: var(--dark-gray); font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 2px solid var(--secondary-green); padding-bottom: 0.5rem; }
+        .payment-details p { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+        .payment-details strong { color: var(--dark-gray); }
+        .payment-placeholder { border: 2px dashed #ccc; padding: 2rem; border-radius: 5px; }
+        .payment-placeholder p { font-weight: 600; color: #777; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Thank You for Your Approval!</h1>
+        <p>Your blog post has been finalized. Please complete the payment to proceed with publication.</p>
+        <div class="payment-details">
+            <h2>Payment Summary</h2>
+            <p><strong>Blog ID:</strong> <span id="blogId"></span></p>
+            <p><strong>Price:</strong> <span id="price"></span> EUR</p>
+        </div>
+        <div class="payment-placeholder">
+            <p>This is a placeholder for the payment integration.</p>
+            <p>In a real-world scenario, a Stripe or PayPal payment form would be embedded here.</p>
+        </div>
+    </div>
+    <script src="./assets/js/payment.js"></script>
+</body>
+</html>
